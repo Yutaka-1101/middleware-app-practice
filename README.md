@@ -8,8 +8,8 @@
 - Fortify認証（ログイン / 登録 / ログアウト）
 - Userモデル（is_adminカラム付き）
 - テストユーザー（シーダー）
-  - 管理者: admin@example.com / password
-  - 一般: user@example.com / password
+    - 管理者: admin@example.com / password
+    - 一般: user@example.com / password
 - AdminController
 - 管理者ページ（/admin）
 
@@ -65,3 +65,28 @@ cp .env.example .env
 
 - admin@example.com でログイン → /admin アクセス → ✅ 表示される
 - user@example.com でログイン → /admin アクセス → ❌ 403エラー
+
+# middleware-app-practice
+
+## 概要
+
+COACHTECH 教材 Tutorial 10-2「ミドルウェア ハンズオン演習」で作成した成果物です。
+Laravelのミドルウェアを使用して、管理者のみアクセスできるページを実装しました。
+
+## 使用技術
+
+- PHP 8.x
+- Laravel 10.x
+- カスタムミドルウェア
+- Laravel Fortify（認証）
+
+## 学んだこと
+
+- ミドルウェアを実装し、ルーティングで管理者のみアクセスできる仕組みを作成
+- auth()->user() を使った認証ユーザーの取得方法
+- abort(403)によるアクセス制御の仕組み
+
+## 動作確認
+
+- 管理者ユーザーは /admin にアクセスできる
+- 一般ユーザーは /admin にアクセスすると403エラーになる
